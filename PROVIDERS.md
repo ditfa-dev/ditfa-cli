@@ -1,6 +1,6 @@
 # Model providers
 
-Ditfa CLI talks to models over one of two wire protocols:
+Ditfa Code CLI talks to models over one of two wire protocols:
 
 | `wire_api`  | Endpoint                 | Used by                                                                                   |
 | ----------- | ------------------------ | ----------------------------------------------------------------------------------------- |

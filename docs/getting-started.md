@@ -1,4 +1,4 @@
-# Getting started with Ditfa CLI
+# Getting started with Ditfa Code CLI
 
 Install the CLI using the [README installation guide](../README.md#install), then confirm `ditfa --version` works in a new terminal.
 
@@ -25,4 +25,4 @@ Ask the agent to explain the project before requesting edits. Keep your work in 
 | `ditfa resume` | Select an earlier session to continue |
 | `ditfa --help` | Inspect the flags supported by your installed version |
 
-Read [sandbox and approvals](sandbox.md) before granting broader execution permissions. For setup problems, check the key and selected provider, confirm that your account can access the requested model, and consult [Discussions](https://github.com/ditfa-dev/ditfa-cli/discussions). Report reproducible bugs with your CLI version and operating system, with sensitive data removed.
+Read [sandbox and approvals](sandbox.md) before granting broader execution permissions. For setup problems, check the key and selected provider, confirm that your account can access the requested model, and consult [Discussions](https://github.com/ditfa-dev/ditfa-code-cli/discussions). Report reproducible bugs with your CLI version and operating system, with sensitive data removed.

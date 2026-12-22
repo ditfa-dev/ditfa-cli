@@ -1,6 +1,6 @@
 //! Minimal exec-server fixture for Bazel-only integration tests.
 //!
-//! Linking only exec-server avoids depending on the full Ditfa CLI binary
+//! Linking only exec-server avoids depending on the full Ditfa Code CLI binary
 //! when a test only needs a WebSocket executor endpoint. It handles the arg0
 //! helper mode because sandboxed process requests re-exec this binary.
 
@@ -15,9 +15,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         let mut args = std::env::args_os();
         let _ = args.next();
         if args.next().as_deref()
-            == Some(OsStr::new(
-                ditfa_exec_server::DITFA_ARG0_EXEC_HELPER_ARG1,
-            ))
+            == Some(OsStr::new(ditfa_exec_server::DITFA_ARG0_EXEC_HELPER_ARG1))
         {
             ditfa_exec_server::run_arg0_exec_helper_main();
         }

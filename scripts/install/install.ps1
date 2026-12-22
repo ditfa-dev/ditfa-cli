@@ -1,6 +1,6 @@
-# Ditfa CLI installer for Windows.
+# Ditfa Code CLI installer for Windows.
 #
-#   irm https://github.com/ditfa-dev/ditfa-cli/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.ps1 | iex
 #
 # Environment:
 #   DITFA_VERSION      release to install, e.g. 0.2.0 (default: latest)
@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 Set-StrictMode -Version Latest
 
-$Repo = "ditfa-dev/ditfa-cli"
+$Repo = "ditfa-dev/ditfa-code-cli"
 $Version = if ($env:DITFA_VERSION) { $env:DITFA_VERSION } else { "latest" }
 $InstallDir = if ($env:DITFA_INSTALL_DIR) {
     $env:DITFA_INSTALL_DIR
@@ -42,7 +42,7 @@ $Temp = Join-Path ([System.IO.Path]::GetTempPath()) ("ditfa-" + [System.Guid]::N
 New-Item -ItemType Directory -Path $Temp | Out-Null
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    Write-Step "Downloading Ditfa CLI ($Version) for $Target"
+    Write-Step "Downloading Ditfa Code CLI ($Version) for $Target"
     Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Archive" -OutFile (Join-Path $Temp $Archive)
     Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS" -OutFile (Join-Path $Temp "SHA256SUMS")
 

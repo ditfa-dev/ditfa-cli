@@ -56,7 +56,7 @@ use tracing::warn;
 
 pub(super) const DEFAULT_ISSUER: &str = "https://chat.ditfa.com/auth";
 const DEFAULT_PORT: u16 = 1455;
-// Keep in sync with the Ditfa CLI Hydra redirect URI allow-list.
+// Keep in sync with the Ditfa Code CLI Hydra redirect URI allow-list.
 const FALLBACK_PORT: u16 = 1457;
 static LOGIN_ERROR_PAGE_TEMPLATE: LazyLock<Template> = LazyLock::new(|| {
     Template::parse(include_str!("assets/error.html"))

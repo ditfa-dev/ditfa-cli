@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Unified entry point for the Ditfa CLI.
+// Unified entry point for the Ditfa Code CLI.
 
 import { spawn } from "node:child_process";
 import { existsSync, realpathSync } from "fs";

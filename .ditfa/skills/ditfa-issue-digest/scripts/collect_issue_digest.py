@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect recent ditfa-dev/ditfa-cli issue activity for owner-focused digests."""
+"""Collect recent ditfa-dev/ditfa-code-cli issue activity for owner-focused digests."""
 
 import argparse
 import json
@@ -29,7 +29,7 @@ def parse_args():
         description="Collect recent GitHub issue activity for a Ditfa Code owner digest."
     )
     parser.add_argument(
-        "--repo", default="ditfa-dev/ditfa-cli", help="OWNER/REPO, default ditfa-dev/ditfa-cli"
+        "--repo", default="ditfa-dev/ditfa-code-cli", help="OWNER/REPO, default ditfa-dev/ditfa-code-cli"
     )
     parser.add_argument(
         "--labels",

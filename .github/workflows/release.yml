@@ -174,7 +174,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRERELEASE: ${{ needs.version.outputs.prerelease }}
         run: |
-          flags=(--title "Ditfa CLI $TAG" --generate-notes --verify-tag)
+          flags=(--title "Ditfa Code CLI $TAG" --generate-notes --verify-tag)
           [ "$PRERELEASE" = "true" ] && flags+=(--prerelease)
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber

@@ -835,7 +835,7 @@ pub struct Config {
     /// Preferred store for MCP OAuth credentials.
     /// keyring: Use an OS-specific keyring service.
     ///          Credentials stored in the keyring will only be readable by Ditfa unless the user explicitly grants access via OS-level keyring access.
-    ///          https://github.com/ditfa-dev/ditfa-cli/blob/main/ditfa-rs/rmcp-client/src/oauth.rs#L2
+    ///          https://github.com/ditfa-dev/ditfa-code-cli/blob/main/ditfa-rs/rmcp-client/src/oauth.rs#L2
     /// file: DITFA_HOME/.credentials.json
     ///       This file will be readable to Ditfa and other applications running as the same user.
     /// auto (default): keyring if available, otherwise file.

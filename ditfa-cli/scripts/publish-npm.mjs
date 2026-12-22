@@ -73,7 +73,7 @@ for (const platform of PLATFORMS) {
       {
         name: platform.name,
         version,
-        description: `The ${platform.os}-${platform.cpu} binary for the Ditfa CLI.`,
+        description: `The ${platform.os}-${platform.cpu} binary for the Ditfa Code CLI.`,
         license: launcher.license,
         repository: launcher.repository,
         os: [platform.os],

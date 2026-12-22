@@ -394,7 +394,7 @@ function findDitfaPath(): DitfaPathResolution {
     vendorRoot = path.join(path.dirname(platformPackageJsonPath), "vendor");
   } catch {
     throw new Error(
-      `Unable to locate Ditfa CLI binaries. Ensure ${DITFA_NPM_NAME} is installed with optional dependencies.`,
+      `Unable to locate Ditfa Code CLI binaries. Ensure ${DITFA_NPM_NAME} is installed with optional dependencies.`,
     );
   }
 
@@ -402,7 +402,7 @@ function findDitfaPath(): DitfaPathResolution {
   const nativePackage = resolveNativePackage(vendorRoot, targetTriple, ditfaBinaryName);
   if (!nativePackage) {
     throw new Error(
-      `Unable to locate Ditfa CLI binaries for ${targetTriple}. Ensure ${DITFA_NPM_NAME} is installed with optional dependencies.`,
+      `Unable to locate Ditfa Code CLI binaries for ${targetTriple}. Ensure ${DITFA_NPM_NAME} is installed with optional dependencies.`,
     );
   }
 

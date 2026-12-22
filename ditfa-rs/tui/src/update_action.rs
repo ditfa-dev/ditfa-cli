@@ -8,17 +8,17 @@ use ditfa_install_context::StandalonePlatform;
 /// Update action the CLI should perform after the TUI exits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UpdateAction {
-    /// Update via `npm install -g @openai/ditfa@latest`.
+    /// Update via `npm install -g ditfa@latest`.
     NpmGlobalLatest,
-    /// Update via `bun install -g @openai/ditfa@latest`.
+    /// Update via `bun install -g ditfa@latest`.
     BunGlobalLatest,
-    /// Update via `pnpm add -g @openai/ditfa@latest`.
+    /// Update via `pnpm add -g ditfa@latest`.
     PnpmGlobalLatest,
     /// Update via `brew upgrade ditfa`.
     BrewUpgrade,
-    /// Update via `curl -fsSL https://chat.ditfa.com/install.sh | DITFA_NON_INTERACTIVE=1 sh`.
+    /// Update via `curl -fsSL https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.sh | DITFA_NON_INTERACTIVE=1 sh`.
     StandaloneUnix,
-    /// Update via `$env:DITFA_NON_INTERACTIVE=1; irm https://chat.ditfa.com/ditfa/install.ps1 | iex`.
+    /// Update via `$env:DITFA_NON_INTERACTIVE=1; irm https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.ps1 | iex`.
     StandaloneWindows,
 }
 
@@ -41,15 +41,15 @@ impl UpdateAction {
     /// Returns the list of command-line arguments for invoking the update.
     pub fn command_args(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            UpdateAction::NpmGlobalLatest => ("npm", &["install", "-g", "@openai/ditfa"]),
-            UpdateAction::BunGlobalLatest => ("bun", &["install", "-g", "@openai/ditfa"]),
-            UpdateAction::PnpmGlobalLatest => ("pnpm", &["add", "-g", "@openai/ditfa"]),
+            UpdateAction::NpmGlobalLatest => ("npm", &["install", "-g", "ditfa"]),
+            UpdateAction::BunGlobalLatest => ("bun", &["install", "-g", "ditfa"]),
+            UpdateAction::PnpmGlobalLatest => ("pnpm", &["add", "-g", "ditfa"]),
             UpdateAction::BrewUpgrade => ("brew", &["upgrade", "--cask", "ditfa"]),
             UpdateAction::StandaloneUnix => (
                 "sh",
                 &[
                     "-c",
-                    "curl -fsSL https://chat.ditfa.com/install.sh | DITFA_NON_INTERACTIVE=1 sh",
+                    "curl -fsSL https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.sh | DITFA_NON_INTERACTIVE=1 sh",
                 ],
             ),
             UpdateAction::StandaloneWindows => (
@@ -58,7 +58,7 @@ impl UpdateAction {
                     "-ExecutionPolicy",
                     "Bypass",
                     "-c",
-                    "$env:DITFA_NON_INTERACTIVE=1; irm https://chat.ditfa.com/ditfa/install.ps1 | iex",
+                    "$env:DITFA_NON_INTERACTIVE=1; irm https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.ps1 | iex",
                 ],
             ),
         }
@@ -156,7 +156,7 @@ mod tests {
                 "sh",
                 &[
                     "-c",
-                    "curl -fsSL https://chat.ditfa.com/install.sh | DITFA_NON_INTERACTIVE=1 sh"
+                    "curl -fsSL https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.sh | DITFA_NON_INTERACTIVE=1 sh"
                 ][..],
             )
         );
@@ -168,7 +168,7 @@ mod tests {
                     "-ExecutionPolicy",
                     "Bypass",
                     "-c",
-                    "$env:DITFA_NON_INTERACTIVE=1; irm https://chat.ditfa.com/ditfa/install.ps1 | iex"
+                    "$env:DITFA_NON_INTERACTIVE=1; irm https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.ps1 | iex"
                 ][..],
             )
         );

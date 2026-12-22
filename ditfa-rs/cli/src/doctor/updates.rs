@@ -22,7 +22,8 @@ use super::npm_global_root_check;
 use super::run_command;
 
 const VERSION_FILE_NAME: &str = "version.json";
-const GITHUB_LATEST_RELEASE_URL: &str = "https://api.github.com/repos/openai/ditfa/releases/latest";
+const GITHUB_LATEST_RELEASE_URL: &str =
+    "https://api.github.com/repos/ditfa-dev/ditfa-code-cli/releases/latest";
 const HOMEBREW_CASK_API_URL: &str = "https://formulae.brew.sh/api/cask/ditfa.json";
 
 /// Builds the update-health row for the current installation.
@@ -131,9 +132,9 @@ fn push_cached_version_details(details: &mut Vec<String>, version_file: &Path) {
 
 fn update_action_label(context: &InstallContext) -> &'static str {
     match &context.method {
-        InstallMethod::Npm => "npm install -g @openai/ditfa",
-        InstallMethod::Bun => "bun install -g @openai/ditfa",
-        InstallMethod::Pnpm => "pnpm add -g @openai/ditfa",
+        InstallMethod::Npm => "npm install -g ditfa",
+        InstallMethod::Bun => "bun install -g ditfa",
+        InstallMethod::Pnpm => "pnpm add -g ditfa",
         InstallMethod::Brew => "brew upgrade --cask ditfa",
         InstallMethod::Standalone { .. } => "standalone installer",
         InstallMethod::Other => "manual or unknown",
@@ -159,7 +160,7 @@ fn fetch_latest_github_release_version() -> Result<String, String> {
 
     let info = http_get_json::<ReleaseInfo>(GITHUB_LATEST_RELEASE_URL)?;
     info.tag_name
-        .strip_prefix("rust-v")
+        .strip_prefix("v")
         .map(str::to_string)
         .ok_or_else(|| format!("failed to parse latest tag {}", info.tag_name))
 }
@@ -223,14 +224,14 @@ mod tests {
                 method: InstallMethod::Npm,
                 package_layout: None,
             }),
-            "npm install -g @openai/ditfa"
+            "npm install -g ditfa"
         );
         assert_eq!(
             update_action_label(&InstallContext {
                 method: InstallMethod::Pnpm,
                 package_layout: None,
             }),
-            "pnpm add -g @openai/ditfa"
+            "pnpm add -g ditfa"
         );
         assert_eq!(
             update_action_label(&InstallContext {

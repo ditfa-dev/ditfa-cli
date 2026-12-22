@@ -7,7 +7,7 @@
 
 ## Why does the SDK install a runtime package?
 
-The SDK version tracks the corresponding Ditfa CLI release. Each SDK release
+The SDK version tracks the corresponding Ditfa Code CLI release. Each SDK release
 pins and installs its matching runtime dependency automatically.
 
 ## Thread vs turn

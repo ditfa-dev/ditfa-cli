@@ -118,7 +118,7 @@ fn resolve_bin_from_env(key: &str, value: OsString) -> Result<PathBuf, CargoBinE
 /// compile-time environment variables that need to be captured at the call
 /// site.)
 ///
-/// This is expected to be used exclusively in test code because Ditfa CLI is a
+/// This is expected to be used exclusively in test code because Ditfa Code CLI is a
 /// standalone binary with no packaged resources.
 #[macro_export]
 macro_rules! find_resource {

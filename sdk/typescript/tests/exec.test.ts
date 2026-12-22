@@ -97,7 +97,7 @@ describe("DitfaExec", () => {
     expect(resumeIndex).toBeLessThan(imageIndex);
   });
 
-  it("allows overriding the env passed to the Ditfa CLI", async () => {
+  it("allows overriding the env passed to the Ditfa Code CLI", async () => {
     const { DitfaExec } = await import("../src/exec");
     spawnMock.mockClear();
     const child = new FakeChildProcess();

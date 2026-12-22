@@ -2,7 +2,7 @@
 
 This crate is responsible for producing:
 
-- a `ditfa-linux-sandbox` standalone executable for Linux that is bundled with the Node.js version of the Ditfa CLI
+- a `ditfa-linux-sandbox` standalone executable for Linux that is bundled with the Node.js version of the Ditfa Code CLI
 - a lib crate that exposes the business logic of the executable as `run_main()` so that
   - the `ditfa-exec` CLI can check if its arg0 is `ditfa-linux-sandbox` and, if so, execute as if it were `ditfa-linux-sandbox`
   - this should also be true of the `ditfa` multitool CLI
