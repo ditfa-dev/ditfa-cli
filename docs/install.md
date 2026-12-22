@@ -28,12 +28,18 @@ Invoke-WebRequest https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/do
 
 Both scripts verify the archive against `SHA256SUMS` before installing. Set
 `DITFA_VERSION=0.1.0` to pin a release or `DITFA_INSTALL_DIR` to choose the
-folder. The npm launcher is not currently published; use native release assets.
+folder.
+
+With Node.js 18 or newer you can use npm instead:
+
+```bash
+npm install -g ditfa
+```
 
 Archives for every platform are on the
 [releases page](https://github.com/ditfa-dev/ditfa-code-cli/releases/latest).
 
-For VS Code, install the **Ditfa Code CLI** extension:
+For VS Code, install the **Ditfa Code** extension:
 
 ```bash
 code --install-extension ditfa.ditfa-code
@@ -44,7 +50,7 @@ code --install-extension ditfa.ditfa-code
 ```bash
 # Clone the repository and navigate to the root of the Cargo workspace.
 git clone https://github.com/ditfa-dev/ditfa-code-cli.git
-cd ditfa-cli/ditfa-rs
+cd ditfa-code-cli/ditfa-rs
 
 # Install the Rust toolchain, if necessary.
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y

@@ -32,11 +32,18 @@ Invoke-WebRequest https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/do
 ditfa --version
 ```
 
+### npm
+
+With Node.js 18 or newer, on any supported platform:
+
+```sh
+npm install -g ditfa
+ditfa --version
+```
+
 ### Manual download
 
 Download an archive and `SHA256SUMS` from the [latest release](https://github.com/ditfa-dev/ditfa-code-cli/releases/latest). Builds are available for macOS, Linux and Windows on x64 and arm64; availability can vary by release. The native installers verify the archive checksum. See [installation details](docs/install.md) for building from source.
-
-The repository includes [npm launcher source](ditfa-cli), but the `ditfa` package is not currently available in the public npm registry. Use the native installers or release archives above.
 
 ## Start your first task
 
@@ -102,7 +109,7 @@ Install Rust through rustup; the repository pins its toolchain in `ditfa-rs/rust
 
 ```sh
 git clone https://github.com/ditfa-dev/ditfa-code-cli.git
-cd ditfa-cli/ditfa-rs
+cd ditfa-code-cli/ditfa-rs
 cargo build --release --bin ditfa
 ./target/release/ditfa --version
 ```
