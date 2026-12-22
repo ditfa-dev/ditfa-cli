@@ -20,7 +20,8 @@ const PLATFORMS = [
   { target: "x86_64-apple-darwin", name: "ditfa-darwin-x64", os: "darwin", cpu: "x64" },
   { target: "aarch64-apple-darwin", name: "ditfa-darwin-arm64", os: "darwin", cpu: "arm64" },
   { target: "x86_64-pc-windows-msvc", name: "ditfa-win32-x64", os: "win32", cpu: "x64" },
-  { target: "aarch64-pc-windows-msvc", name: "ditfa-win32-arm64", os: "win32", cpu: "arm64" },
+  // npm rejects the unscoped name as spam, so this one lives in our organization.
+  { target: "aarch64-pc-windows-msvc", name: "@ditfa/cli-win32-arm64", os: "win32", cpu: "arm64" },
 ];
 
 function parseArgs(argv) {
@@ -40,7 +41,25 @@ function run(command, args, cwd) {
   execFileSync(command, args, { cwd, stdio: "inherit" });
 }
 
+// A version can be published only once, so a retry skips what an earlier run finished.
+function isPublished(name, version) {
+  try {
+    const found = execFileSync("npm", ["view", `${name}@${version}`, "version"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return found.trim() === version;
+  } catch {
+    return false;
+  }
+}
+
 function publish(dir, dryRun) {
+  const { name, version } = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"));
+  if (isPublished(name, version)) {
+    console.log(`${name}@${version} is already published`);
+    return;
+  }
   const flags = ["publish", "--access", "public"];
   if (process.env.GITHUB_ACTIONS === "true") flags.push("--provenance");
   if (dryRun) flags.push("--dry-run");

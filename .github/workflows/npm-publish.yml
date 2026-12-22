@@ -1,0 +1,47 @@
+name: Publish release to npm
+
+# Publishes the archives of an existing GitHub Release to npm without rebuilding
+# them, for when only the npm step of release.yml failed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Released tag, e.g. v0.2.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    name: Publish to npm
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Download and verify release archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$TAG" --dir dist --pattern 'ditfa-*' --pattern SHA256SUMS
+          cd dist && sha256sum -c SHA256SUMS
+      - name: Build and publish packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node ditfa-cli/scripts/publish-npm.mjs --dist dist --version "${TAG#v}"
