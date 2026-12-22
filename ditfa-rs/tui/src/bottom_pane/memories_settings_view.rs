@@ -30,7 +30,8 @@ use super::selection_popup_common::GenericDisplayRow;
 use super::selection_popup_common::measure_rows_height;
 use super::selection_popup_common::render_rows;
 
-const MEMORIES_DOC_URL: &str = "https://github.com/ditfa-dev/ditfa-cli/blob/main/docs/config.md";
+const MEMORIES_DOC_URL: &str =
+    "https://github.com/ditfa-dev/ditfa-code-cli/blob/main/docs/config.md";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum MemoriesSetting {

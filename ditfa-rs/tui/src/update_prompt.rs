@@ -26,7 +26,7 @@ use ratatui::widgets::Clear;
 use ratatui::widgets::WidgetRef;
 use tokio_stream::StreamExt;
 
-const RELEASE_NOTES_URL: &str = "https://github.com/ditfa-dev/ditfa-cli/releases/latest";
+const RELEASE_NOTES_URL: &str = "https://github.com/ditfa-dev/ditfa-code-cli/releases/latest";
 
 pub(crate) enum UpdatePromptOutcome {
     Continue,

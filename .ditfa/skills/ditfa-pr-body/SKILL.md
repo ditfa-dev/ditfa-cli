@@ -5,7 +5,7 @@ description: Update the title and body of one or more pull requests.
 
 ## Determining the PR(s)
 
-When this skill is invoked, the PR(s) to update may be specified explicitly, but in the common case, the PR(s) to update will be inferred from the branch / commit that the user is currently working on. For ordinary Git usage (i.e., not Sapling as discussed below), you may have to use a combination of `git branch` and `gh pr view <branch> --repo ditfa-dev/ditfa-cli --json number --jq '.number'` to determine the PR associated with the current branch / commit.
+When this skill is invoked, the PR(s) to update may be specified explicitly, but in the common case, the PR(s) to update will be inferred from the branch / commit that the user is currently working on. For ordinary Git usage (i.e., not Sapling as discussed below), you may have to use a combination of `git branch` and `gh pr view <branch> --repo ditfa-dev/ditfa-code-cli --json number --jq '.number'` to determine the PR associated with the current branch / commit.
 
 ## PR Body Contents
 
@@ -27,7 +27,7 @@ Make use of Markdown to format the pull request professionally. Ensure "code thi
 
 Make sure to reference any relevant pull requests or issues, though there should be no need to reference the pull request in its own PR body.
 
-If there is documentation that should be updated on https://github.com/ditfa-dev/ditfa-cli/tree/main/docs as a result of this change, please note that in a separate section near the end of the pull request. Omit this section if there is no documentation that needs to be updated.
+If there is documentation that should be updated on https://github.com/ditfa-dev/ditfa-code-cli/tree/main/docs as a result of this change, please note that in a separate section near the end of the pull request. Omit this section if there is no documentation that needs to be updated.
 
 ## Working with Stacks
 

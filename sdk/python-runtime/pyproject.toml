@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "openai-ditfa-cli-bin"
 version = "0.0.0-dev"
-description = "Pinned Ditfa CLI runtime for the Python SDK"
+description = "Pinned Ditfa Code CLI runtime for the Python SDK"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -21,9 +21,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ditfa-dev/ditfa-cli"
-Repository = "https://github.com/ditfa-dev/ditfa-cli"
-Issues = "https://github.com/ditfa-dev/ditfa-cli/issues"
+Homepage = "https://github.com/ditfa-dev/ditfa-code-cli"
+Repository = "https://github.com/ditfa-dev/ditfa-code-cli"
+Issues = "https://github.com/ditfa-dev/ditfa-code-cli/issues"
 
 [tool.hatch.build]
 exclude = [

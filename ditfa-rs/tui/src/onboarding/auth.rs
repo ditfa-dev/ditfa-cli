@@ -562,7 +562,7 @@ impl AuthModeWidget {
             Line::from(vec![
                 "  For more details see the ".into(),
                 crate::terminal_hyperlinks::osc8_hyperlink(
-                    "https://github.com/ditfa-dev/ditfa-cli/blob/main/docs/sandbox.md",
+                    "https://github.com/ditfa-dev/ditfa-code-cli/blob/main/docs/sandbox.md",
                     "Ditfa docs",
                 )
                 .underlined(),

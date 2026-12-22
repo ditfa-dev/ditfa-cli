@@ -1,7 +1,7 @@
 #!/bin/sh
-# Ditfa CLI installer for macOS and Linux.
+# Ditfa Code CLI installer for macOS and Linux.
 #
-#   curl -fsSL https://github.com/ditfa-dev/ditfa-cli/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.sh | sh
 #
 # Environment:
 #   DITFA_VERSION      release to install, e.g. 0.2.0 (default: latest)
@@ -9,7 +9,7 @@
 
 set -eu
 
-REPO="ditfa-dev/ditfa-cli"
+REPO="ditfa-dev/ditfa-code-cli"
 VERSION="${DITFA_VERSION:-latest}"
 INSTALL_DIR="${DITFA_INSTALL_DIR:-$HOME/.local/bin}"
 
@@ -73,7 +73,7 @@ main() {
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT INT TERM
 
-  say "Downloading Ditfa CLI ($VERSION) for $target"
+  say "Downloading Ditfa Code CLI ($VERSION) for $target"
   download "$base/$archive" "$tmp/$archive"
   download "$base/SHA256SUMS" "$tmp/SHA256SUMS"
 

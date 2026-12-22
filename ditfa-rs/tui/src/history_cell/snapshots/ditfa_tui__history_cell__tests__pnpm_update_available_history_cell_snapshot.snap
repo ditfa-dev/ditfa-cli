@@ -2,10 +2,10 @@
 source: tui/src/history_cell/tests.rs
 expression: rendered
 ---
-╭─────────────────────────────────────────────────╮
-│ ✨ Update available! 0.0.0 -> 9.9.9             │
-│ Run pnpm add -g @openai/ditfa to update.        │
-│                                                 │
-│ See full release notes:                         │
-│ https://github.com/ditfa-dev/ditfa-cli/releases/latest │
-╰─────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────────────╮
+│ ✨ Update available! 0.0.0 -> 9.9.9                         │
+│ Run pnpm add -g ditfa to update.                            │
+│                                                             │
+│ See full release notes:                                     │
+│ https://github.com/ditfa-dev/ditfa-code-cli/releases/latest │
+╰─────────────────────────────────────────────────────────────╯

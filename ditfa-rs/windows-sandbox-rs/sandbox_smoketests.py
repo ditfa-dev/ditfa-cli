@@ -1,5 +1,5 @@
 # sandbox_smoketests.py
-# Run a suite of smoke tests against the Windows sandbox via the Ditfa CLI
+# Run a suite of smoke tests against the Windows sandbox via the Ditfa Code CLI
 # Requires: Python 3.8+ on Windows. No pip requirements.
 
 import os
@@ -15,7 +15,7 @@ from typing import List, Optional, Tuple
 from urllib.parse import urlsplit
 
 def _resolve_ditfa_cmd() -> List[str]:
-    """Resolve the Ditfa CLI to invoke `ditfa sandbox windows`.
+    """Resolve the Ditfa Code CLI to invoke `ditfa sandbox windows`.
 
     Prefer local builds (debug first), then fall back to PATH.
     Returns the argv prefix to run Ditfa.
@@ -43,7 +43,7 @@ def _resolve_ditfa_cmd() -> List[str]:
         return ["ditfa"]
 
     raise FileNotFoundError(
-        "Ditfa CLI not found. Build it first, e.g.\n"
+        "Ditfa Code CLI not found. Build it first, e.g.\n"
         "  cargo build -p ditfa-cli --release\n"
         "or for debug:\n"
         "  cargo build -p ditfa-cli\n"

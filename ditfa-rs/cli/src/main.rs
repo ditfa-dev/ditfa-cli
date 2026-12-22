@@ -88,7 +88,7 @@ use ditfa_protocol::protocol::AskForApproval;
 use ditfa_protocol::user_input::UserInput;
 use ditfa_terminal_detection::TerminalName;
 
-/// Ditfa CLI
+/// Ditfa Code CLI
 ///
 /// If no subcommand is specified, options will be forwarded to the interactive CLI.
 #[derive(Debug, Parser)]
@@ -552,7 +552,7 @@ struct AppServerCommand {
     /// enabled = false
     /// ```
     ///
-    /// See https://github.com/ditfa-dev/ditfa-cli/blob/main/docs/config.md#metrics for more details.
+    /// See https://github.com/ditfa-dev/ditfa-code-cli/blob/main/docs/config.md#metrics for more details.
     #[arg(long = "analytics-default-enabled")]
     analytics_default_enabled: bool,
 
@@ -808,7 +808,7 @@ fn run_update_command() -> anyhow::Result<()> {
     {
         let Some(action) = ditfa_tui::get_update_action() else {
             anyhow::bail!(
-                "Could not detect the Ditfa installation method. Please update manually: https://github.com/ditfa-dev/ditfa-cli#readme"
+                "Could not detect the Ditfa installation method. Please update manually: https://github.com/ditfa-dev/ditfa-code-cli#readme"
             );
         };
         run_update_action(action)

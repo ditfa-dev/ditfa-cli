@@ -85,7 +85,7 @@ console.log(turn.finalResponse);
 
 ### Attaching images
 
-Provide structured input entries when you need to include images alongside text. Text entries are concatenated into the final prompt while image entries are passed to the Ditfa CLI via `--image`.
+Provide structured input entries when you need to include images alongside text. Text entries are concatenated into the final prompt while image entries are passed to the Ditfa Code CLI via `--image`.
 
 ```typescript
 const turn = await thread.run([
@@ -116,9 +116,9 @@ const thread = ditfa.startThread({
 });
 ```
 
-### Controlling the Ditfa CLI environment
+### Controlling the Ditfa Code CLI environment
 
-By default, the Ditfa CLI inherits the Node.js process environment. Provide the optional `env` parameter when instantiating the
+By default, the Ditfa Code CLI inherits the Node.js process environment. Provide the optional `env` parameter when instantiating the
 `Ditfa` client to fully control which variables the CLI receives—useful for sandboxed hosts like Electron apps.
 
 ```typescript
@@ -134,7 +134,7 @@ The SDK still injects its required variables (such as `DITFA_API_KEY`) on top of
 
 ### Passing `--config` overrides
 
-Use the `config` option to provide additional Ditfa CLI configuration overrides. The SDK accepts a JSON object, flattens it
+Use the `config` option to provide additional Ditfa Code CLI configuration overrides. The SDK accepts a JSON object, flattens it
 into dotted paths, and serializes values as TOML literals before passing them as repeated `--config key=value` flags.
 
 ```typescript

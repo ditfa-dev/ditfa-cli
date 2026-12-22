@@ -13,7 +13,7 @@
 macOS and Linux:
 
 ```bash
-curl -fsSL https://github.com/ditfa-dev/ditfa-cli/releases/latest/download/install.sh -o install.sh
+curl -fsSL https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.sh -o install.sh
 # Review install.sh before running it.
 sh install.sh
 ```
@@ -21,7 +21,7 @@ sh install.sh
 Windows (PowerShell):
 
 ```powershell
-Invoke-WebRequest https://github.com/ditfa-dev/ditfa-cli/releases/latest/download/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://github.com/ditfa-dev/ditfa-code-cli/releases/latest/download/install.ps1 -OutFile install.ps1
 # Review install.ps1 before running it.
 & .\install.ps1
 ```
@@ -31,9 +31,9 @@ Both scripts verify the archive against `SHA256SUMS` before installing. Set
 folder. The npm launcher is not currently published; use native release assets.
 
 Archives for every platform are on the
-[releases page](https://github.com/ditfa-dev/ditfa-cli/releases/latest).
+[releases page](https://github.com/ditfa-dev/ditfa-code-cli/releases/latest).
 
-For VS Code, install the **Ditfa CLI** extension:
+For VS Code, install the **Ditfa Code CLI** extension:
 
 ```bash
 code --install-extension ditfa.ditfa-code
@@ -43,7 +43,7 @@ code --install-extension ditfa.ditfa-code
 
 ```bash
 # Clone the repository and navigate to the root of the Cargo workspace.
-git clone https://github.com/ditfa-dev/ditfa-cli.git
+git clone https://github.com/ditfa-dev/ditfa-code-cli.git
 cd ditfa-cli/ditfa-rs
 
 # Install the Rust toolchain, if necessary.
@@ -58,7 +58,7 @@ cargo install --locked dotslash
 # Install nextest for the `just test` helper.
 cargo install --locked cargo-nextest
 
-# Build Ditfa CLI.
+# Build Ditfa Code CLI.
 cargo build
 
 # Launch the TUI with a sample prompt.
@@ -85,7 +85,7 @@ cargo build --release --manifest-path ditfa-rs/Cargo.toml --bin ditfa
 
 ## Tracing / verbose logging
 
-Ditfa CLI is written in Rust, so it honors the `RUST_LOG` environment variable to configure its logging behavior.
+Ditfa Code CLI is written in Rust, so it honors the `RUST_LOG` environment variable to configure its logging behavior.
 
 The TUI records diagnostics in bounded local stores by default. Set `log_dir` explicitly to enable a plaintext TUI log for a run:
 

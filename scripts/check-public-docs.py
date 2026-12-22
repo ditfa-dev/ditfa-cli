@@ -35,7 +35,7 @@ for name in paths:
             continue
         if not relative.exists() and not (fallback / rel).exists():
             errors.append(f'{name}: missing local link: {target}')
-    if re.search(r'\]\(https://github.com/ditfa-dev/ditfa-cli/blob/main/' + re.escape(name) + r'\)', text):
+    if re.search(r'\]\(https://github.com/ditfa-dev/ditfa-code-cli/blob/main/' + re.escape(name) + r'\)', text):
         errors.append(f'{name}: circular documentation link')
 if errors:
     print('\n'.join(errors), file=sys.stderr)

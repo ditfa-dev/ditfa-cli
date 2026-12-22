@@ -1,6 +1,6 @@
 # Sandbox and approvals
 
-Ditfa CLI can read files, edit code and run commands on your computer. Sandbox settings control the environment available to those commands; approval settings control when a proposed command needs your decision. Review both before starting work.
+Ditfa Code CLI can read files, edit code and run commands on your computer. Sandbox settings control the environment available to those commands; approval settings control when a proposed command needs your decision. Review both before starting work.
 
 ## Choose a sandbox
 

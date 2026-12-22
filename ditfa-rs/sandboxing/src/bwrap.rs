@@ -17,7 +17,7 @@ const MISSING_BWRAP_WARNING: &str = concat!(
     "Ditfa could not find bubblewrap on PATH. ",
     "Install bubblewrap with your OS package manager. ",
     "See the sandbox prerequisites: ",
-    "https://github.com/ditfa-dev/ditfa-cli/blob/main/docs/sandbox.md#prerequisites. ",
+    "https://github.com/ditfa-dev/ditfa-code-cli/blob/main/docs/sandbox.md#prerequisites. ",
     "Ditfa will use the bundled bubblewrap in the meantime.",
 );
 const USER_NAMESPACE_WARNING: &str =

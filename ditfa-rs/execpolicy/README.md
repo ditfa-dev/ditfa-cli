@@ -45,7 +45,7 @@ host_executable(
 
 ## CLI
 
-- From the Ditfa CLI, run `ditfa execpolicy check` subcommand with one or more policy files (for example `src/default.rules`) to check a command:
+- From the Ditfa Code CLI, run `ditfa execpolicy check` subcommand with one or more policy files (for example `src/default.rules`) to check a command:
 
 ```bash
 ditfa execpolicy check --rules path/to/policy.rules git status

@@ -1,4 +1,4 @@
-# Contributing to Ditfa CLI
+# Contributing to Ditfa Code CLI
 
 Focused fixes, useful documentation and reproducible bug reports are welcome. For larger changes, open an issue first to agree on the problem and approach.
 
@@ -9,7 +9,7 @@ Focused fixes, useful documentation and reproducible bug reports are welcome. Fo
 
 Documentation-only changes do not need a full Rust build locally. CI validates public documentation and runs the repository's existing code checks.
 
-For questions, use [Discussions](https://github.com/ditfa-dev/ditfa-cli/discussions). Search existing issues before filing a new bug. Review logs and remove secrets and personal information before posting them.
+For questions, use [Discussions](https://github.com/ditfa-dev/ditfa-code-cli/discussions). Search existing issues before filing a new bug. Review logs and remove secrets and personal information before posting them.
 
 Participation follows our [community code of conduct](https://github.com/ditfa-dev/.github/blob/main/CODE_OF_CONDUCT.md). Security vulnerabilities belong in [private reports](SECURITY.md).
 

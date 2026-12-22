@@ -77,7 +77,7 @@ ditfa-responses-api-proxy [--port <PORT>] [--server-info <FILE>] [--http-shutdow
 - `--http-shutdown`: If set, enables `GET /shutdown` to exit the process with code `0`.
 - `--upstream-url <URL>`: Absolute URL to forward requests to. Defaults to `https://api.openai.com/v1/responses`.
 - `--dump-dir <DIR>`: If set, writes one request JSON file and one response JSON file per accepted proxy call under this directory. Filenames use a shared sequence/timestamp prefix so each pair is easy to correlate.
-- Authentication is fixed to `Authorization: Bearer <key>` to match the Ditfa CLI expectations.
+- Authentication is fixed to `Authorization: Bearer <key>` to match the Ditfa Code CLI expectations.
 
 For Azure, for example (ensure your deployment accepts `Authorization: Bearer <key>`):
 
@@ -97,7 +97,7 @@ printenv AZURE_OPENAI_API_KEY | env -u AZURE_OPENAI_API_KEY ditfa-responses-api-
 
 Care is taken to restrict access/copying to the value of `OPENAI_API_KEY` retained in memory:
 
-- We leverage [`ditfa_process_hardening`](https://github.com/ditfa-dev/ditfa-cli/blob/main/ditfa-rs/process-hardening/README.md) so `ditfa-responses-api-proxy` is run with standard process-hardening techniques.
+- We leverage [`ditfa_process_hardening`](https://github.com/ditfa-dev/ditfa-code-cli/blob/main/ditfa-rs/process-hardening/README.md) so `ditfa-responses-api-proxy` is run with standard process-hardening techniques.
 - At startup, we allocate a `1024` byte buffer on the stack and copy `"Bearer "` into the start of the buffer.
 - We then read from `stdin`, copying the contents into the buffer after `"Bearer "`.
 - After verifying the key matches `/^[a-zA-Z0-9_-]+$/` (and does not exceed the buffer), we create a `String` from that buffer (so the data is now on the heap).

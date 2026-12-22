@@ -61,7 +61,7 @@ jobs:
           - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu }
           # Xcode 15's linker on macos-14 cannot reach __text_startup across the >128MB text section.
           - { os: macos-15, target: aarch64-apple-darwin }
-          - { os: macos-14, target: x86_64-apple-darwin }
+          - { os: macos-15, target: x86_64-apple-darwin }
           - { os: windows-2022, target: x86_64-pc-windows-msvc }
           - { os: windows-11-arm, target: aarch64-pc-windows-msvc, experimental: true }
     defaults:
@@ -174,7 +174,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRERELEASE: ${{ needs.version.outputs.prerelease }}
         run: |
-          flags=(--title "Ditfa CLI $TAG" --generate-notes --verify-tag)
+          flags=(--title "Ditfa Code CLI $TAG" --generate-notes --verify-tag)
           [ "$PRERELEASE" = "true" ] && flags+=(--prerelease)
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber

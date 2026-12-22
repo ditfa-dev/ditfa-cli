@@ -1367,7 +1367,7 @@ mod tests {
                         sha: Some(Some("abc123".to_string())),
                         branch: Some(Some("main".to_string())),
                         origin_url: Some(Some(
-                            "https://github.com/ditfa-dev/ditfa-cli".to_string(),
+                            "https://github.com/ditfa-dev/ditfa-code-cli".to_string(),
                         )),
                     }),
                     ..Default::default()
@@ -1385,7 +1385,7 @@ mod tests {
         assert_eq!(git_info.branch.as_deref(), Some("main"));
         assert_eq!(
             git_info.repository_url.as_deref(),
-            Some("https://github.com/ditfa-dev/ditfa-cli")
+            Some("https://github.com/ditfa-dev/ditfa-code-cli")
         );
     }
 
@@ -1467,7 +1467,7 @@ mod tests {
                         sha: Some(Some("abc123".to_string())),
                         branch: Some(Some("main".to_string())),
                         origin_url: Some(Some(
-                            "https://github.com/ditfa-dev/ditfa-cli".to_string(),
+                            "https://github.com/ditfa-dev/ditfa-code-cli".to_string(),
                         )),
                     }),
                     ..Default::default()
@@ -1500,7 +1500,7 @@ mod tests {
         assert_eq!(git_info.branch.as_deref(), Some("feature"));
         assert_eq!(
             git_info.repository_url.as_deref(),
-            Some("https://github.com/ditfa-dev/ditfa-cli")
+            Some("https://github.com/ditfa-dev/ditfa-code-cli")
         );
     }
 
@@ -1528,7 +1528,7 @@ mod tests {
                         sha: Some(Some("abc123".to_string())),
                         branch: Some(Some("main".to_string())),
                         origin_url: Some(Some(
-                            "https://github.com/ditfa-dev/ditfa-cli".to_string(),
+                            "https://github.com/ditfa-dev/ditfa-code-cli".to_string(),
                         )),
                     }),
                     ..Default::default()

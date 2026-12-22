@@ -1,6 +1,6 @@
 # Configuration
 
-Ditfa CLI reads user configuration from `~/.ditfa/config.toml`, or from the directory selected by `DITFA_HOME`. Command-line `-c key=value` overrides let you choose settings for an individual run.
+Ditfa Code CLI reads user configuration from `~/.ditfa/config.toml`, or from the directory selected by `DITFA_HOME`. Command-line `-c key=value` overrides let you choose settings for an individual run.
 
 ## Model and provider
 
