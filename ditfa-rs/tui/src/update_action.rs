@@ -8,11 +8,11 @@ use ditfa_install_context::StandalonePlatform;
 /// Update action the CLI should perform after the TUI exits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UpdateAction {
-    /// Update via `npm install -g ditfa@latest`.
+    /// Update via `npm install -g @ditfa/cli@latest`.
     NpmGlobalLatest,
-    /// Update via `bun install -g ditfa@latest`.
+    /// Update via `bun install -g @ditfa/cli@latest`.
     BunGlobalLatest,
-    /// Update via `pnpm add -g ditfa@latest`.
+    /// Update via `pnpm add -g @ditfa/cli@latest`.
     PnpmGlobalLatest,
     /// Update via `brew upgrade ditfa`.
     BrewUpgrade,
@@ -41,9 +41,9 @@ impl UpdateAction {
     /// Returns the list of command-line arguments for invoking the update.
     pub fn command_args(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            UpdateAction::NpmGlobalLatest => ("npm", &["install", "-g", "ditfa"]),
-            UpdateAction::BunGlobalLatest => ("bun", &["install", "-g", "ditfa"]),
-            UpdateAction::PnpmGlobalLatest => ("pnpm", &["add", "-g", "ditfa"]),
+            UpdateAction::NpmGlobalLatest => ("npm", &["install", "-g", "@ditfa/cli"]),
+            UpdateAction::BunGlobalLatest => ("bun", &["install", "-g", "@ditfa/cli"]),
+            UpdateAction::PnpmGlobalLatest => ("pnpm", &["add", "-g", "@ditfa/cli"]),
             UpdateAction::BrewUpgrade => ("brew", &["upgrade", "--cask", "ditfa"]),
             UpdateAction::StandaloneUnix => (
                 "sh",

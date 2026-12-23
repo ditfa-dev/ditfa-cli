@@ -37,7 +37,7 @@ ditfa --version
 With Node.js 18 or newer, on any supported platform:
 
 ```sh
-npm install -g ditfa
+npm install -g @ditfa/cli
 ditfa --version
 ```
 

@@ -4,7 +4,7 @@ expression: rendered
 ---
 ╭─────────────────────────────────────────────────────────────╮
 │ ✨ Update available! 0.0.0 -> 9.9.9                         │
-│ Run pnpm add -g ditfa to update.                            │
+│ Run pnpm add -g @ditfa/cli to update.                       │
 │                                                             │
 │ See full release notes:                                     │
 │ https://github.com/ditfa-dev/ditfa-code-cli/releases/latest │
