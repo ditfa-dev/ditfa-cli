@@ -132,9 +132,9 @@ fn push_cached_version_details(details: &mut Vec<String>, version_file: &Path) {
 
 fn update_action_label(context: &InstallContext) -> &'static str {
     match &context.method {
-        InstallMethod::Npm => "npm install -g ditfa",
-        InstallMethod::Bun => "bun install -g ditfa",
-        InstallMethod::Pnpm => "pnpm add -g ditfa",
+        InstallMethod::Npm => "npm install -g @ditfa/cli",
+        InstallMethod::Bun => "bun install -g @ditfa/cli",
+        InstallMethod::Pnpm => "pnpm add -g @ditfa/cli",
         InstallMethod::Brew => "brew upgrade --cask ditfa",
         InstallMethod::Standalone { .. } => "standalone installer",
         InstallMethod::Other => "manual or unknown",
@@ -224,14 +224,14 @@ mod tests {
                 method: InstallMethod::Npm,
                 package_layout: None,
             }),
-            "npm install -g ditfa"
+            "npm install -g @ditfa/cli"
         );
         assert_eq!(
             update_action_label(&InstallContext {
                 method: InstallMethod::Pnpm,
                 package_layout: None,
             }),
-            "pnpm add -g ditfa"
+            "pnpm add -g @ditfa/cli"
         );
         assert_eq!(
             update_action_label(&InstallContext {

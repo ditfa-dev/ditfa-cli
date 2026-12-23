@@ -1,5 +1,5 @@
 {
-  "name": "ditfa",
+  "name": "@ditfa/cli",
   "version": "0.0.0-dev",
   "description": "Ditfa Code CLI: a multi-provider AI coding agent for your terminal (Ditfa, OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio).",
   "license": "Apache-2.0",

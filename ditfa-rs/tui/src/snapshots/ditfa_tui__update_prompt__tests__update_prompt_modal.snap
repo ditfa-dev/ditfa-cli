@@ -6,7 +6,7 @@ expression: terminal.backend()
 
   Release notes: https://github.com/ditfa-dev/ditfa-code-cli/releases/latest
 
-› 1. Update now (runs `npm install -g ditfa@latest`)                            
+› 1. Update now (runs `npm install -g @ditfa/cli@latest`)                       
   2. Skip
   3. Skip until next version
 

@@ -33,7 +33,7 @@ folder.
 With Node.js 18 or newer you can use npm instead:
 
 ```bash
-npm install -g ditfa
+npm install -g @ditfa/cli
 ```
 
 Archives for every platform are on the

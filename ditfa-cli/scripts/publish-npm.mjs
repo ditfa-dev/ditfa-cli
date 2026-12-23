@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Publishes the `ditfa` npm package and one package per platform from the
+// Publishes the `@ditfa/cli` npm package and one package per platform from the
 // GitHub Release archives.
 //
 //   node ditfa-cli/scripts/publish-npm.mjs --dist dist --version 0.2.0 [--dry-run]
 //
-// `ditfa` is a small launcher (bin/ditfa.js) whose optionalDependencies pull in
+// `@ditfa/cli` is a small launcher (bin/ditfa.js) whose optionalDependencies pull in
 // only the package matching the user's OS and CPU, the way esbuild and turbo
 // ship native binaries.
 
@@ -131,4 +131,4 @@ writeFileSync(
   )}\n`,
 );
 publish(main, dryRun);
-console.log(`published ditfa@${version} with ${published.join(", ")}`);
+console.log(`published ${launcher.name}@${version} with ${published.join(", ")}`);
